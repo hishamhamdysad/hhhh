@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سجل حضور حفل التخرج 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#f4ecd8;
+    --parchment-2:#ece0c4;
+    --burgundy:#5e0f22;
+    --burgundy-dark:#3d0916;
+    --burgundy-deep:#2a0510;
+    --gold:#c9a227;
+    --gold-light:#e2c364;
+    --ink:#2c1810;
+    --ink-soft:#6b5645;
+    --green-ok:#2f6b3f;
+    --line:#d8c79f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #6d1428 0%, var(--burgundy-dark) 55%, var(--burgundy-deep) 100%);
+    font-family:'Tajawal', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  /* ---- Header ---- */
+  .header{
+    text-align:center;
+    color:var(--parchment);
+    padding:18px 10px 26px;
+    position:relative;
+  }
+  .header .eyebrow{
+    letter-spacing:.35em;
+    font-size:12px;
+    color:var(--gold-light);
+    text-transform:uppercase;
+    margin-bottom:10px;
+    font-weight:700;
+  }
+  .header h1{
+    font-family:'Amiri', serif;
+    font-size:clamp(30px,5vw,46px);
+    margin:0 0 8px;
+    font-weight:700;
+    color:#fbf3e0;
+    text-shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+  .header .sub{
+    color:#e6cf9d;
+    font-size:15px;
+    font-weight:500;
+  }
+  .divider{
+    width:180px;
+    height:1px;
+    margin:18px auto 0;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    position:relative;
+  }
+  .divider::before{
+    content:'✦';
+    position:absolute;
+    left:50%;transform:translateX(-50%) translateY(-50%);
+    top:0;
+    color:var(--gold);
+    font-size:14px;
+    background:transparent;
+  }
+
+  /* ---- Stats ---- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin:28px 0 22px;
+  }
+  .stat-card{
+    background:linear-gradient(155deg, var(--parchment) 0%, var(--parchment-2) 100%);
+    border:1px solid var(--gold);
+    border-radius:10px;
+    padding:16px 12px;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .stat-card .num{
+    font-family:'Amiri', serif;
+    font-size:30px;
+    font-weight:700;
+    color:var(--burgundy);
+    line-height:1;
+  }
+  .stat-card .lbl{
+    margin-top:6px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:700;
+  }
+  .stat-card.ok .num{color:var(--green-ok);}
+
+  /* ---- Controls ---- */
+  .panel{
+    background:linear-gradient(155deg, var(--parchment) 0%, var(--parchment-2) 100%);
+    border:1px solid var(--gold);
+    border-radius:14px;
+    padding:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+  }
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+    align-items:center;
+  }
+  .controls input[type="text"]{
+    flex:1 1 240px;
+    padding:11px 14px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#fffdf7;
+    font-family:'Tajawal';
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .controls input[type="text"]:focus{outline:2px solid var(--gold);}
+  select{
+    padding:11px 12px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#fffdf7;
+    font-family:'Tajawal';
+    font-size:14px;
+    color:var(--ink);
+  }
+  .btn{
+    padding:11px 16px;
+    border-radius:8px;
+    border:1px solid var(--burgundy);
+    background:var(--burgundy);
+    color:#fbf3e0;
+    font-family:'Tajawal';
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .btn:hover{background:var(--burgundy-dark);}
+  .btn.ghost{
+    background:transparent;
+    color:var(--burgundy);
+  }
+  .btn.ghost:hover{background:#efe3c6;}
+
+  .hint{font-size:12.5px;color:var(--ink-soft);margin:0 2px 10px;}
+
+  /* ---- Table ---- */
+  .table-scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line);}
+  table{width:100%;border-collapse:collapse;background:#fffdf7;min-width:760px;}
+  thead th{
+    background:var(--burgundy);
+    color:#f3e4c0;
+    font-size:13px;
+    font-weight:700;
+    padding:12px 10px;
+    text-align:right;
+    position:sticky;top:0;
+    cursor:pointer;
+    user-select:none;
+    white-space:nowrap;
+  }
+  thead th.center, tbody td.center{text-align:center;}
+  thead th:hover{background:var(--burgundy-dark);}
+  thead th .arrow{color:var(--gold-light);font-size:11px;margin-inline-start:4px;}
+  tbody tr{border-top:1px solid #eadfc2;transition:background .12s;}
+  tbody tr:hover{background:#f8f1de;}
+  tbody tr.present{background:#eaf3ec;}
+  tbody tr.present:hover{background:#e1ecdf;}
+  tbody td{padding:11px 10px;font-size:14px;vertical-align:middle;}
+  td.no{color:var(--ink-soft);font-weight:700;width:46px;}
+  td.name{font-weight:700;color:var(--ink);}
+  td.dept{color:var(--ink-soft);font-size:13px;}
+  .badge{
+    display:inline-block;
+    background:#f1e3b8;
+    color:var(--burgundy);
+    border:1px solid var(--gold);
+    border-radius:20px;
+    padding:2px 10px;
+    font-size:12.5px;
+    font-weight:700;
+  }
+  .check-cell{width:150px;}
+  .check-btn{
+    width:100%;
+    padding:8px 6px;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:700;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:.15s;
+  }
+  .check-btn.done{
+    background:var(--green-ok);
+    border-color:var(--green-ok);
+    color:#fff;
+  }
+  .check-btn:hover{filter:brightness(0.97);}
+  .time{font-size:10.5px;color:var(--ink-soft);display:block;margin-top:2px;font-weight:500;}
+
+  .empty{
+    text-align:center;
+    padding:40px 10px;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+
+  footer{
+    text-align:center;
+    color:#c9b48a;
+    font-size:12px;
+    margin-top:26px;
+  }
+
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow">Senior 2026 · حفل التخرج</div>
+    <h1>سجل الحضور</h1>
+    <div class="sub">تسجيل حضور الطالبات والمرافقين — بالترتيب حسب الرقم</div>
+    <div class="divider"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="num" id="statTotalStudents">0</div>
+      <div class="lbl">إجمالي الطالبات</div>
+    </div>
+    <div class="stat-card ok">
+      <div class="num" id="statPresent">0</div>
+      <div class="lbl">حضرن</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statExpected">0</div>
+      <div class="lbl">إجمالي المتوقع (طالبات + مرافقين)</div>
+    </div>
+    <div class="stat-card ok">
+      <div class="num" id="statActual">0</div>
+      <div class="lbl">إجمالي الحضور الفعلي</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="ابحثي بالاسم أو القسم...">
+      <select id="deptFilter"><option value="">كل الأقسام</option></select>
+      <select id="statusFilter">
+        <option value="">كل الحالات</option>
+        <option value="present">الحاضرات فقط</option>
+        <option value="absent">لم يحضرن بعد</option>
+      </select>
+      <button class="btn ghost" id="resetBtn">تصفير الحضور</button>
+    </div>
+    <p class="hint">اضغطي على عنوان أي عمود للترتيب حسبه. اضغطي زر "تسجيل حضور" بجانب اسم الطالبة عند وصولها.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="no" class="center">م <span class="arrow"></span></th>
+            <th data-key="name">الاسم على الدرع <span class="arrow"></span></th>
+            <th data-key="dept">القسم <span class="arrow"></span></th>
+            <th data-key="extra" class="center">مرافقين إضافيين <span class="arrow"></span></th>
+            <th data-key="total" class="center">العدد الكلي <span class="arrow"></span></th>
+            <th class="center">الحضور</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyMsg" style="display:none;">لا توجد نتائج مطابقة للبحث</div>
+  </div>
+
+  <footer>Harka Event Manager · قائمة التخرج 2026</footer>
+</div>
+
+<script>
+const DATA = [{"no": 1, "name": "Rawan Rafek Elghareeb", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 2, "name": "Asmaa Ahmed Sabry", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 3, "total": 5}, {"no": 3, "name": "Fatma Ebrahim Mahgoub", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 3, "total": 5}, {"no": 4, "name": "Habiba Samy Elhawary", "dept": "التربية الفنية", "extra": 6, "total": 8}, {"no": 5, "name": "Hager atef 𝓡𝓲𝔃𝓴", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 6, "name": "Mariam Gerges Suleiman Awad", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 7, "name": "Mariam samy nashed", "dept": "التربية الفنية", "extra": 4, "total": 6}, {"no": 8, "name": "Mona Elsayed El shenawy", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 9, "name": "Shahd  Mahmoud Abd Elkarim", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 10, "name": "Shahd Tarek Abdelfattah", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 11, "name": "Silvana Saad monir", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 12, "name": "Yomna Mohamed Mosbah", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 13, "name": "اروي محمد إسماعيل سعد", "dept": "الإعلام التربوي", "extra": 1, "total": 3}, {"no": 14, "name": "احلام مصطفى عبد الحليم", "dept": "موسيقي", "extra": 0, "total": 2}, {"no": 15, "name": "اسراء علاء محمد علي", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 16, "name": "اسماء حمدي سلامه محمد", "dept": "التربية الفنية", "extra": 3, "total": 5}, {"no": 17, "name": "اشرقت محمد محمود ابو السعود", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 18, "name": "اصاله عبده العش", "dept": "موسيقي", "extra": 8, "total": 10}, {"no": 19, "name": "الاء عادل أحمد الكردي", "dept": "موسيقي", "extra": 0, "total": 2}, {"no": 20, "name": "الاء عماد محمد مصطفي", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 21, "name": "الاء محمد البحيري", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 22, "name": "الاء محمد إبراهيم محمد", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 23, "name": "الزهراء إبراهيم عبدالباري", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 24, "name": "ايمان ايمن حماد", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 25, "name": "ايمان عزت محمد", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 26, "name": "اية عادل السيد", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 27, "name": "ايه محمد طه الناغي", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 28, "name": "إيمان حماده الدمرداش", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 29, "name": "إيمان عبدالعال كمال", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 30, "name": "إيمان محمود نبيه", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 3, "total": 5}, {"no": 31, "name": "أروى أحمد الجندي", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 32, "name": "أسماء إبراهيم فتحي شحاته", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 33, "name": "أسماء عبد الرحيم زيادة", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 34, "name": "أسماء عبد الناصر عبد القادر البشبيشي", "dept": "الإعلام التربوي", "extra": 8, "total": 10}, {"no": 35, "name": "أسماء محمود لطفى", "dept": "موسيقي", "extra": 5, "total": 7}, {"no": 36, "name": "أماني هاني كامل شلبي", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 2, "total": 4}, {"no": 37, "name": "أمل أيمن عبدالحكيم", "dept": "الإعلام التربوي", "extra": 5, "total": 7}, {"no": 38, "name": "أميرة حمادة عزت", "dept": "الاقتصاد المنزلي", "extra": 0, "total": 2}, {"no": 39, "name": "أميرة علاء بسيوني", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 8, "total": 10}, {"no": 40, "name": "أميره صبري عكاشه", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 41, "name": "آلاء أحمد الحداد", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 3, "total": 5}, {"no": 42, "name": "آلاء حلمي عبدالخالق العيسوي", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 43, "name": "آلاء عادل فيود", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 44, "name": "آلاء عبدالستار علي", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 45, "name": "آية حسام الدين محمد سعفان", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 46, "name": "آية عبدالله علي", "dept": "الاقتصاد المنزلي", "extra": 3, "total": 5}, {"no": 47, "name": "آيه عمر حموده احمد", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 48, "name": "بسمله عطيه عبدالهادي", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 5, "total": 7}, {"no": 49, "name": "بسمله محمود الحداد", "dept": "موسيقي", "extra": 7, "total": 9}, {"no": 50, "name": "تقىٰ رضا الليثى", "dept": "التربية الفنية", "extra": 14, "total": 16}, {"no": 51, "name": "جلال ممدوح محمود سعده", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 52, "name": "جهاد منذر عاشور", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 3, "total": 5}, {"no": 53, "name": "حبيبه ابراهيم الدخاخنى", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 54, "name": "حسناء عبدالسلام عوض", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 55, "name": "حنين احمد الصامولى", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 4, "total": 6}, {"no": 56, "name": "حنين صابر الجابري", "dept": "التربية الفنية", "extra": 7, "total": 9}, {"no": 57, "name": "حنين محمد عماره", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 58, "name": "حنين مصطفى على", "dept": "التربية الفنية", "extra": 3, "total": 5}, {"no": 59, "name": "خلود إبراهيم عبدالهادي مصطفي المصري", "dept": "الإعلام التربوي", "extra": 2, "total": 4}, {"no": 60, "name": "خلود محمود محمود محمد كساب", "dept": "الإعلام التربوي", "extra": 3, "total": 5}, {"no": 61, "name": "داليا محمد على شاهين", "dept": "الإعلام التربوي", "extra": 3, "total": 5}, {"no": 62, "name": "داليا اسماعيل حسان جاد", "dept": "الإعلام التربوي", "extra": 3, "total": 5}, {"no": 63, "name": "دعاء عباس محمد عباس القديم", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 11, "total": 13}, {"no": 64, "name": "دنيا احمد حسن", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 65, "name": "دنيا خالد محمد عبدالحميد هاشم", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 66, "name": "دنيا كمال محمد", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 67, "name": "دينا عبدالعاطي فتحي الغنيمي", "dept": "التربية الفنية", "extra": 4, "total": 6}, {"no": 68, "name": "دينا محمد كمال ناصف", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 3, "total": 5}, {"no": 69, "name": "رانيا ناصر كساب", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 70, "name": "رحمة ياسر إبراهيم شريف", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 71, "name": "رحمه البيلى محمد عبدالله محمود", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 72, "name": "رحمه رضا ابراهيم الدسوقي", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 73, "name": "رحمه رضا عبداللطيف شعيشع", "dept": "الإعلام التربوي", "extra": 3, "total": 5}, {"no": 74, "name": "رحمه قطب سرور السوداني", "dept": "الإعلام التربوي", "extra": 1, "total": 3}, {"no": 75, "name": "رمزيه عادل عطيه الورداني", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 5, "total": 7}, {"no": 76, "name": "رنا خالد السنور", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 2, "total": 4}, {"no": 77, "name": "رهف ابراهيم علي ابراهيم قاسم", "dept": "الإعلام التربوي", "extra": 2, "total": 4}, {"no": 78, "name": "روان ماهر اسماعيل الشرقاوي", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 79, "name": "رودينا ابراهيم سعد", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 7, "total": 9}, {"no": 80, "name": "روضه عادل عبدالحليم", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 81, "name": "ريم عبدالحميد عبدالسميع احمد", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 5, "total": 7}, {"no": 82, "name": "ريم محمد أبوعجيله", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 83, "name": "سارة حسني محمد الجداوي", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 3, "total": 5}, {"no": 84, "name": "سارة خميس السعيد", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 85, "name": "سالي رضا إسماعيل سالم", "dept": "التربية الفنية", "extra": 3, "total": 5}, {"no": 86, "name": "سعاد سعيد محمد سعيد", "dept": "موسيقي", "extra": 0, "total": 2}, {"no": 87, "name": "سعاد محمد عمار", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 88, "name": "سلمىٰ السيد حسين محمد", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 0, "total": 2}, {"no": 89, "name": "سلمي مصطفي عادل التركي", "dept": "الإعلام التربوي", "extra": 4, "total": 6}, {"no": 90, "name": "سلوى كمال جابر", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 91, "name": "سماء كمال محمد كمال", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 7, "total": 9}, {"no": 92, "name": "سماء محمد يسري ابو مصطفي", "dept": "الإعلام التربوي", "extra": 5, "total": 7}, {"no": 93, "name": "شروق محمد عبدالحق الحشاش", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 94, "name": "شمس حامد عماره", "dept": "موسيقي", "extra": 4, "total": 6}, {"no": 95, "name": "شهد الزمخشري محمد", "dept": "موسيقي", "extra": 1, "total": 3}, {"no": 96, "name": "شهد إبراهيم السعيد علام", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 97, "name": "شهد أحمد درويش", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 98, "name": "شهد حامد صلاح", "dept": "الإعلام التربوي", "extra": 8, "total": 10}, {"no": 99, "name": "شهد حسن الطيباني", "dept": "الإعلام التربوي", "extra": 5, "total": 7}, {"no": 100, "name": "شهد خالد حسن", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 101, "name": "شهد رضا ابراهيم", "dept": "الاقتصاد المنزلي", "extra": 7, "total": 9}, {"no": 102, "name": "شهد مجدي عبد الحميد الفزاري", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 103, "name": "شهد محمد الجداوي", "dept": "التربية الفنية", "extra": 4, "total": 6}, {"no": 104, "name": "شيماء خالد سالم", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 5, "total": 7}, {"no": 105, "name": "عبير حامد محمد", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 5, "total": 7}, {"no": 106, "name": "علا عادل كساب", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 107, "name": "غادة محمد زغلول", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 108, "name": "غاده رجب ابوالعز السيد محمد", "dept": "الإعلام التربوي", "extra": 2, "total": 4}, {"no": 109, "name": "غاده عبد العليم بدراوى", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 2, "total": 4}, {"no": 110, "name": "فاطمه محمد رزق", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 4, "total": 6}, {"no": 111, "name": "فايزه فهمي فهمي غازي", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 112, "name": "ڤيرينا هاني مراد", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 113, "name": "كريم الديب على يوسف", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 114, "name": "لبنى هشام رشاد على", "dept": "الإعلام التربوي", "extra": 2, "total": 4}, {"no": 115, "name": "لقاء عبدالناصر عبدالخالق المنسى", "dept": "الإعلام التربوي", "extra": 3, "total": 5}, {"no": 116, "name": "لقاء يسري الشرقاوي", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 117, "name": "محمد الشحات خضر", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 2, "total": 4}, {"no": 118, "name": "محمد خميس خميس ابراهيم", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 6, "total": 8}, {"no": 119, "name": "مديحه كامل جابر", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 3, "total": 5}, {"no": 120, "name": "مروة أنور شعبان", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 121, "name": "مروه توكل عبد العظيم عقل", "dept": "الإعلام التربوي", "extra": 2, "total": 4}, {"no": 122, "name": "مروه عبدالحكيم القللي", "dept": "موسيقي", "extra": 5, "total": 7}, {"no": 123, "name": "مريم ابراهيم عبد العال", "dept": "الاقتصاد المنزلي", "extra": 1, "total": 3}, {"no": 124, "name": "مريم إبراهيم الشافعي", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 13, "total": 15}, {"no": 125, "name": "مريم عادل لبيب ميخائيل", "dept": "التربية الفنية", "extra": 3, "total": 5}, {"no": 126, "name": "مريم عبد الباسط احمد الخلال", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 127, "name": "مريم عبدالغني احمد", "dept": "التربية الفنية", "extra": 4, "total": 6}, {"no": 128, "name": "مريم عوض الله ضرضر", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 3, "total": 5}, {"no": 129, "name": "مريم محمد محمد سلام", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 130, "name": "منار اشرف عبد الباعث النويشي", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 11, "total": 13}, {"no": 131, "name": "منار عبدالفتاح رياض", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 132, "name": "منة الله أحمد أبو السعد", "dept": "التربية الفنية", "extra": 3, "total": 5}, {"no": 133, "name": "منة الله حسن زين العابدين", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 8, "total": 10}, {"no": 134, "name": "منة الله رجب فتحي", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 3, "total": 5}, {"no": 135, "name": "منة الله عزت السيد حامد أبو اليزيد", "dept": "الاقتصاد المنزلي", "extra": 2, "total": 4}, {"no": 136, "name": "منة الله مصطفي غريب", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 137, "name": "منه الله السعيد مصطفى عبدالمنعم", "dept": "الإعلام التربوي", "extra": 2, "total": 4}, {"no": 138, "name": "منه الله حماده عثمان", "dept": "الإعلام التربوي", "extra": 3, "total": 5}, {"no": 139, "name": "منه الله ذكي السماحي", "dept": "موسيقي", "extra": 7, "total": 9}, {"no": 140, "name": "منه فوزي مصطفي محمد عماره", "dept": "الإعلام التربوي", "extra": 5, "total": 7}, {"no": 141, "name": "مودة أيمن نصر", "dept": "الإعلام التربوي", "extra": 3, "total": 5}, {"no": 142, "name": "مودة ياسر عيسى دحروج", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 143, "name": "مورين تيموثاوس يني", "dept": "موسيقي", "extra": 2, "total": 4}, {"no": 144, "name": "ميار خالد محمد حفني", "dept": "الإعلام التربوي", "extra": 8, "total": 10}, {"no": 145, "name": "ميرنا صلاح كمال عبده البزاوي", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 5, "total": 7}, {"no": 146, "name": "نِدٍيَ يَسِريَ شُعٌبًآنِ", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 147, "name": "نادية عابدين فؤاد", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 2, "total": 4}, {"no": 148, "name": "ناريمان علاء عبدالقادر الامام", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 4, "total": 6}, {"no": 149, "name": "نانسى عبدالباسط درويش", "dept": "الاقتصاد المنزلي", "extra": 3, "total": 5}, {"no": 150, "name": "ناني السعيد أحمد", "dept": "موسيقي", "extra": 0, "total": 2}, {"no": 151, "name": "ناني عبد الناصر محمد كمال", "dept": "موسيقي", "extra": 3, "total": 5}, {"no": 152, "name": "نبيلة يوسف أنور عثمان صلاح", "dept": "الإعلام التربوي", "extra": 0, "total": 2}, {"no": 153, "name": "ندى علي عبدالحميد", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 3, "total": 5}, {"no": 154, "name": "ندي السعيد السيد حبيب", "dept": "التربية الفنية", "extra": 4, "total": 6}, {"no": 155, "name": "ندي محمد قنديل", "dept": "موسيقي", "extra": 4, "total": 6}, {"no": 156, "name": "نرمين ابراهيم صبح", "dept": "موسيقي", "extra": 1, "total": 3}, {"no": 157, "name": "نرمين خالد محمد سليمان", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 158, "name": "نورا إبراهيم رشاد", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 159, "name": "نوران علي طلحه إبراهيم عكاشه", "dept": "التربية الفنية", "extra": 3, "total": 5}, {"no": 160, "name": "نورهان اشرف بدوى", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 161, "name": "نورهان فوزي راغب", "dept": "التربية الفنية", "extra": 2, "total": 4}, {"no": 162, "name": "نورهان مدحت جاد", "dept": "موسيقي", "extra": 0, "total": 2}, {"no": 163, "name": "نورين اسامه كساب", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 164, "name": "هَاجِرُ عَلِيٍّ السَّيِّدِ حَسْبُوًّ", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 2, "total": 4}, {"no": 165, "name": "هِآجَر مًحًمًدٍ هّآشُمً سِعٌدٍ زٍآيَدٍ", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 166, "name": "هاجر اشرف السعيد موسي", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 167, "name": "هاجر سعيد موسي البيطاني", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 168, "name": "هاجر محمود سليمان", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 169, "name": "هاجر هاني عبده نوفل", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 170, "name": "هاله معاذ الشرقاوي", "dept": "التربية الفنية", "extra": 1, "total": 3}, {"no": 171, "name": "هبه جمال العدوي", "dept": "موسيقي", "extra": 1, "total": 3}, {"no": 172, "name": "هبه محمد السيد عبدالقادر", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 173, "name": "هجره محمد يوسف عبدالقوي العسيلي", "dept": "الإعلام التربوي", "extra": 8, "total": 10}, {"no": 174, "name": "هدى لطفى القصاص", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 0, "total": 2}, {"no": 175, "name": "هدير السيد ابراهيم السيد", "dept": "التربية الفنية", "extra": 4, "total": 6}, {"no": 176, "name": "هند فؤاد الشافعي", "dept": "التربية الفنية", "extra": 0, "total": 2}, {"no": 177, "name": "ورود احمد الشحات عبدالغني", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 1, "total": 3}, {"no": 178, "name": "وسام رفيق ابوعاصي", "dept": "الاقتصاد المنزلي", "extra": 1, "total": 3}, {"no": 179, "name": "وفاء محمد الحسينى", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 180, "name": "يارا إبراهيم فتحي شحاته", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 0, "total": 2}, {"no": 181, "name": "ياسمين محمد عبد الفتاح", "dept": "إعداد معلم حاسب الي باللغه الانجليزيه", "extra": 2, "total": 4}, {"no": 182, "name": "ياسمين محمود المحلاوي", "dept": "التربية الفنية", "extra": 5, "total": 7}, {"no": 183, "name": "ياسمين منصور عبداللطيف ريحان", "dept": "تكنولوجيا التعليم والحاسب الالي", "extra": 2, "total": 4}, {"no": 184, "name": "ياسمين نبيل رفعت", "dept": "التربية الفنية", "extra": 3, "total": 5}];
+
+let sortKey = 'no';
+let sortDir = 1;
+let attendance = {}; // no -> {done: bool, time: string}
+
+async function loadAttendance(){
+  try{
+    const res = await window.storage.list('att:', true);
+    if(res && res.keys && res.keys.length){
+      for(const k of res.keys){
+        try{
+          const r = await window.storage.get(k, true);
+          if(r && r.value){
+            const no = k.replace('att:','');
+            attendance[no] = JSON.parse(r.value);
+          }
+        }catch(e){}
+      }
+    }
+  }catch(e){ console.log('no attendance yet', e); }
+  render();
+}
+
+async function toggleAttendance(no){
+  const key = 'att:' + no;
+  const current = attendance[no];
+  if(current && current.done){
+    delete attendance[no];
+    try{ await window.storage.delete(key, true); }catch(e){}
+  }else{
+    const rec = { done:true, time: new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'}) };
+    attendance[no] = rec;
+    try{ await window.storage.set(key, JSON.stringify(rec), true); }catch(e){ console.error(e); }
+  }
+  render();
+}
+
+async function resetAll(){
+  if(!confirm('هل أنتِ متأكدة من تصفير سجل الحضور بالكامل؟ لا يمكن التراجع عن هذا.')) return;
+  for(const no of Object.keys(attendance)){
+    try{ await window.storage.delete('att:'+no, true); }catch(e){}
+  }
+  attendance = {};
+  render();
+}
+
+function populateDeptFilter(){
+  const depts = [...new Set(DATA.map(r=>r.dept))].sort((a,b)=>a.localeCompare('ar'));
+  const sel = document.getElementById('deptFilter');
+  depts.forEach(d=>{
+    const opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    sel.appendChild(opt);
+  });
+}
+
+function getFiltered(){
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const dept = document.getElementById('deptFilter').value;
+  const status = document.getElementById('statusFilter').value;
+  let rows = DATA.filter(r=>{
+    if(dept && r.dept !== dept) return false;
+    if(q && !(r.name.toLowerCase().includes(q) || r.dept.toLowerCase().includes(q) || String(r.no).includes(q))) return false;
+    const isPresent = !!(attendance[r.no] && attendance[r.no].done);
+    if(status==='present' && !isPresent) return false;
+    if(status==='absent' && isPresent) return false;
+    return true;
+  });
+  rows.sort((a,b)=>{
+    let va=a[sortKey], vb=b[sortKey];
+    if(typeof va === 'string') return va.localeCompare(vb,'ar') * sortDir;
+    return (va-vb) * sortDir;
+  });
+  return rows;
+}
+
+function render(){
+  const rows = getFiltered();
+  const tbody = document.getElementById('tbody');
+  const emptyMsg = document.getElementById('emptyMsg');
+  tbody.innerHTML = '';
+  emptyMsg.style.display = rows.length ? 'none' : 'block';
+
+  rows.forEach(r=>{
+    const isPresent = !!(attendance[r.no] && attendance[r.no].done);
+    const tr = document.createElement('tr');
+    tr.className = isPresent ? 'present' : '';
+    tr.innerHTML = `
+      <td class="no center">${r.no}</td>
+      <td class="name">${escapeHtml(r.name)}</td>
+      <td class="dept">${escapeHtml(r.dept)}</td>
+      <td class="center"><span class="badge">${r.extra}</span></td>
+      <td class="center"><span class="badge">${r.total}</span></td>
+      <td class="check-cell">
+        <button class="check-btn ${isPresent?'done':''}" data-no="${r.no}">
+          ${isPresent ? '✓ حضرت' : 'تسجيل حضور'}
+        </button>
+        ${isPresent ? `<span class="time">${attendance[r.no].time}</span>` : ''}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.querySelectorAll('.check-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> toggleAttendance(btn.dataset.no));
+  });
+
+  updateStats();
+  updateSortArrows();
+}
+
+function updateStats(){
+  const totalStudents = DATA.length;
+  const presentList = DATA.filter(r=> attendance[r.no] && attendance[r.no].done);
+  const presentCount = presentList.length;
+  const expectedTotal = DATA.reduce((s,r)=>s+r.total,0);
+  const actualTotal = presentList.reduce((s,r)=>s+r.total,0);
+
+  document.getElementById('statTotalStudents').textContent = totalStudents;
+  document.getElementById('statPresent').textContent = presentCount;
+  document.getElementById('statExpected').textContent = expectedTotal;
+  document.getElementById('statActual').textContent = actualTotal;
+}
+
+function updateSortArrows(){
+  document.querySelectorAll('th[data-key]').forEach(th=>{
+    const arrow = th.querySelector('.arrow');
+    if(th.dataset.key === sortKey){
+      arrow.textContent = sortDir===1 ? '▲' : '▼';
+    }else{
+      arrow.textContent = '';
+    }
+  });
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+document.querySelectorAll('th[data-key]').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.key;
+    if(sortKey === key){ sortDir *= -1; }
+    else { sortKey = key; sortDir = 1; }
+    render();
+  });
+});
+
+document.getElementById('searchBox').addEventListener('input', render);
+document.getElementById('deptFilter').addEventListener('change', render);
+document.getElementById('statusFilter').addEventListener('change', render);
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+populateDeptFilter();
+loadAttendance();
+</script>
+</body>
+</html>
